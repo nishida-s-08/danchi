@@ -55,6 +55,8 @@ The whole thing is one SVG file with no script inside, so it runs in a README. I
 
 The scene is in [`render/`](render) if you want to change the building.
 
+The hosted page counts visits with [GoatCounter](https://www.goatcounter.com/): page path, title, referring site and screen width, without cookies. Copies you host yourself are not counted.
+
 ## License
 
 MIT
