@@ -34,6 +34,12 @@ Then add this line to the README there, with your own name in both places:
 
 The job runs every night and overwrites one file on a branch called `danchi`. Nothing else in the repository is touched, and there is no server that can go down.
 
+### If the picture does not show up
+
+- The branch does not exist until the first run has finished. Open the Actions tab, choose danchi and press "Run workflow" if nothing has run yet.
+- If your default branch is `master`, change `main` in the workflow to match.
+- On public repositories GitHub turns scheduled workflows off after 60 days without activity. The picture then stops changing. Open danchi in the Actions tab and press "Enable workflow" to start it again.
+
 ## Options
 
 | input | default | |
