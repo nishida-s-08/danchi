@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Danchi: your GitHub year as lit windows</title>
+<meta name="description" content="Every day you pushed something, somebody is home. A Japanese apartment block with one window per day of your GitHub year, redrawn nightly for your profile README.">
+<link rel="canonical" href="https://nishida-s-08.github.io/danchi/">
+<meta property="og:title" content="Danchi: your GitHub year as lit windows"><meta property="og:description" content="A Japanese apartment block with one window per day. Type a username and see who is home."><meta property="og:image" content="https://nishida-s-08.github.io/danchi/ogp.jpg"><meta property="og:url" content="https://nishida-s-08.github.io/danchi/"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c2130">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23202636'/%3E%3Cg fill='%23ffc56e'%3E%3Cpath d='M6 7h8v7H6zM18 18h8v7h-8z'/%3E%3C/g%3E%3Cg fill='%23465069'%3E%3Cpath d='M18 7h8v7h-8zM6 18h8v7H6z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1 data-t="h1">Every day you pushed something, somebody is home</h1>
+<form id="f"><label for="u" data-t="label">GitHub username</label><div><input id="u" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="39" placeholder="octocat"><button data-t="go">Turn on the lights</button></div></form>
+</header>
+<div id="scroll" tabindex="0"><div id="pic"></div><p id="tip" hidden></p></div>
+<p id="say" aria-live="polite"></p>
+<main>
+<section><h2 data-t="how">One window is one day</h2><p data-t="howp">Weeks run left to right, Sunday lives on the top floor and Saturday at the bottom. The more you did that day, the brighter the room.</p></section>
+<section id="use"><h2 data-t="use">Put it on your profile</h2>
+<ol>
+<li><p data-t="s1">In the repository named after your account, add this file as .github/workflows/danchi.yml</p><div class="code"><pre id="yml">name: danchi
+on:
+  schedule: [{ cron: "0 15 * * *" }]
+  workflow_dispatch:
+  push: { branches: [main] }
+permissions: { contents: write }
+jobs:
+  lights:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: nishida-s-08/danchi@v1</pre><button type="button" data-copy="yml" data-t="copy">Copy</button></div></li>
+<li><p data-t="s2">Add this line to the README there</p><div class="code"><pre id="md">![My year on GitHub](https://raw.githubusercontent.com/<b class="me">USERNAME</b>/<b class="me">USERNAME</b>/danchi/danchi.svg)</pre><button type="button" data-copy="md" data-t="copy">Copy</button></div></li>
+</ol>
+<p data-t="s3">The picture is redrawn every night. It is a single file with no server behind it, kept in a separate branch of your own repository.</p></section>
+</main>
+<footer><a href="https://github.com/nishida-s-08/danchi" data-t="code">Code on GitHub</a> <a id="more" href="https://nishida-s-08.github.io/" data-t="more">Other things I made</a><p data-t="note">The preview on this page reads public calendars through github-contributions-api.jogruber.de. The version for your profile asks GitHub directly.</p></footer>
+<script type="module" src="page.js"></script>
+</body>
+</html>

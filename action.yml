@@ -1,0 +1,23 @@
+name: Danchi
+description: Your GitHub year as lit windows in a Japanese apartment block, redrawn every night for your profile README.
+author: nishida-s-08
+branding: { icon: home, color: yellow }
+inputs:
+  user:
+    description: Whose year to draw
+    default: ${{ github.repository_owner }}
+  branch:
+    description: Branch that holds the finished picture. It is overwritten each time and contains nothing else. Leave empty to only write the file.
+    default: danchi
+  file:
+    description: Name of the picture
+    default: danchi.svg
+  token:
+    description: Token used to read the calendar and push the branch
+    default: ${{ github.token }}
+outputs:
+  file:
+    description: Path of the picture on the runner
+runs:
+  using: node24
+  main: src/action.js

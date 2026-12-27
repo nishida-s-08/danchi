@@ -1,0 +1,1 @@
+{ "name": "danchi", "version": "1.0.0", "description": "Your GitHub year as lit windows in a Japanese apartment block", "type": "module", "license": "MIT", "repository": "github:nishida-s-08/danchi", "exports": "./src/svg.js" }

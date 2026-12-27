@@ -1,0 +1,1 @@
+{ "name": "danchi-render", "private": true, "type": "module", "scripts": { "build": "esbuild main.js --bundle --format=esm --outfile=bundle.js" }, "dependencies": { "three": "0.180.0", "three-gpu-pathtracer": "0.0.23", "three-mesh-bvh": "0.7.8" }, "devDependencies": { "esbuild": "^0.25.0" }, "overrides": { "three-mesh-bvh": "0.7.8" } }
